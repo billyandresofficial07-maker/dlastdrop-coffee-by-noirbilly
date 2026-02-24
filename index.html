@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noir Billy's D'Last Drop Coffee Shop | Since 2023</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --noir-black: #0a0a0a;
+            --noir-dark: #141414;
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E8C1;
+            --gold-dark: #B8941F;
+            --cream: #F5F5DC;
+            --character-skin: #E8A87C;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--noir-black);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-brand {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.15em;
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #F4E8C1 50%, #B8941F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gold-bg {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+        }
+        
+        .character-glow {
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .steam-animation {
+            animation: steam 3s ease-out infinite;
+            opacity: 0;
+        }
+        
+        @keyframes steam {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-40px) scale(1.5); opacity: 0; }
+        }
+        
+        .nav-scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .menu-board-frame {
+            background: linear-gradient(145deg, #2a1810 0%, #1a0f0a 100%);
+            border: 12px solid #5c3a21;
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.8),
+                inset 0 2px 4px rgba(255,255,255,0.05),
+                0 0 0 2px #3d2817;
+            position: relative;
+        }
+        
+        .menu-board-frame::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            background: linear-gradient(145deg, #8b5a2b 0%, #5c3a21 100%);
+            z-index: -1;
+            border-radius: 8px;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            color: #0a0a0a;
+            transition: all 0.3s;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-outline-gold {
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-gold:hover {
+            background: #D4AF37;
+            color: #0a0a0a;
+        }
+        
+        .card-lift {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            color: #0a0a0a;
+            border-color: transparent;
+        }
+        
+        .admin-panel {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .admin-panel.open {
+            transform: translateX(0);
+        }
+        
+        .editable:focus {
+            outline: 2px dashed #D4AF37;
+            padding: 2px;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 5px;
+        }
+        
+        .text-gold { color: #D4AF37; }
+        .bg-gold { background-color: #D4AF37; }
+        .border-gold { border-color: #D4AF37; }
+        
+        .pattern-bg {
+            background-image: radial-gradient(circle at 1px 1px, rgba(212, 175, 55, 0.05) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="antialiased pattern-bg">
+
+    <!-- Admin Toggle -->
+    <div id="admin-hint" class="fixed bottom-4 right-4 z-50 opacity-0 hover:opacity-100 transition-opacity">
+        <button onclick="toggleAdmin()" class="bg-stone-900 text-gold border border-gold px-4 py-2 rounded-full text-sm shadow-lg hover:bg-gold hover:text-black transition font-medium">
+            <i class="fas fa-lock mr-2"></i>Admin
+        </button>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel fixed inset-y-0 right-0 w-full md:w-96 bg-stone-950 border-l border-gold/30 z-50 overflow-y-auto shadow-2xl">
+        <div class="p-6 bg-black border-b border-gold/30 flex justify-between items-center sticky top-0 z-10">
+            <h2 class="text-xl font-bold text-gold font-display"><i class="fas fa-cog mr-2"></i>Editor</h2>
+            <button onclick="toggleAdmin()" class="text-stone-400 hover:text-gold transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <div class="p-6 space-y-6 text-stone-300">
+            <div class="bg-gold/10 border border-gold/30 rounded-lg p-4 text-sm">
+                <i class="fas fa-info-circle text-gold mr-2"></i>
+                Changes auto-save. Export to backup.
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-bold text-gold border-b border-gold/30 pb-2 font-display">Business Info</h3>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider mb-1 text-stone-500">Shop Name</label>
+                    <input type="text" id="edit-shop-name" class="w-full px-3 py-2 bg-stone-900 border border-stone-700 rounded text-white focus:border-gold outline-none transition" onchange="updateContent('shop-name', this.value)">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider mb-1 text-stone-500">Phone</label>
+                    <input type="text" id="edit-phone" class="w-full px-3 py-2 bg-stone-900 border border-stone-700 rounded text-white focus:border-gold outline-none transition" onchange="updateContent('phone', this.value)">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider mb-1 text-stone-500">Email</label>
+                    <input type="email" id="edit-email" class="w-full px-3 py-2 bg-stone-900 border border-stone-700 rounded text-white focus:border-gold outline-none transition" onchange="updateContent('email', this.value)">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider mb-1 text-stone-500">Location</label>
+                    <textarea id="edit-address" rows="2" class="w-full px-3 py-2 bg-stone-900 border border-stone-700 rounded text-white focus:border-gold outline-none transition" onchange="updateContent('address', this.value)"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider mb-1 text-stone-500">Hours</label>
+                    <input type="text" id="edit-hours" class="w-full px-3 py-2 bg-stone-900 border border-stone-700 rounded text-white focus:border-gold outline-none transition" onchange="updateContent('hours', this.value)">
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="font-bold text-gold border-b border-gold/30 pb-2 font-display">Social Links</h3>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider mb-1 text-stone-500">Facebook</label>
+                    <input type="url" id="edit-facebook" class="w-full px-3 py-2 bg-stone-900 border border-stone-700 rounded text-white focus:border-gold outline-none transition" onchange="updateContent('facebook', this.value)">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider mb-1 text-stone-500">Instagram</label>
+                    <input type="url" id="edit-instagram" class="w-full px-3 py-2 bg-stone-900 border border-stone-700 rounded text-white focus:border-gold outline-none transition" onchange="updateContent('instagram', this.value)">
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex justify-between items-center border-b border-gold/30 pb-2">
+                    <h3 class="font-bold text-gold font-display">Menu</h3>
+                    <button onclick="addMenuItem()" class="text-gold hover:text-white text-sm transition">
+                        <i class="fas fa-plus mr-1"></i>Add
+                    </button>
+                </div>
+                <div id="menu-editor-list" class="space-y-3 max-h-64 overflow-y-auto pr-2"></div>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-gold/30">
+                <button onclick="exportData()" class="w-full bg-gold text-black py-3 rounded font-bold hover:bg-white transition flex items-center justify-center gap-2">
+                    <i class="fas fa-download"></i>Export Backup
+                </button>
+                <div class="relative">
+                    <input type="file" id="import-file" accept=".json" onchange="importData(this)" class="hidden">
+                    <label for="import-file" class="block w-full border-2 border-dashed border-stone-600 text-stone-400 py-3 rounded text-center cursor-pointer hover:border-gold hover:text-gold transition">
+                        <i class="fas fa-upload mr-2"></i>Import Backup
+                    </label>
+                </div>
+            </div>
+
+            <button onclick="toggleAdmin()" class="w-full border border-gold text-gold py-3 rounded font-bold hover:bg-gold hover:text-black transition">
+                Done Editing
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-transparent text-white py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-gold/50 group-hover:border-gold transition bg-black">
+                        <img src="D'Last Drop Logo.jpg" alt="D'Last Drop Mascot" class="w-full h-full object-cover">
+                    </div>
+                    <div class="hidden sm:block">
+                        <div class="text-[10px] font-brand text-gold tracking-[0.3em] uppercase">Noir Billy's</div>
+                        <div class="font-display text-lg font-bold tracking-wide editable" data-key="shop-name">D'LAST DROP</div>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-widest uppercase">
+                    <a href="#home" class="hover:text-gold transition py-2 border-b-2 border-transparent hover:border-gold">Home</a>
+                    <a href="#menu" class="hover:text-gold transition py-2 border-b-2 border-transparent hover:border-gold">Menu</a>
+                    <a href="#about" class="hover:text-gold transition py-2 border-b-2 border-transparent hover:border-gold">Story</a>
+                    <a href="#contact" class="hover:text-gold transition py-2 border-b-2 border-transparent hover:border-gold">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <a href="https://www.facebook.com/DLastDrop" target="_blank" class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold hover:bg-gold hover:text-black transition border border-gold/30">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold border border-gold/30">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-black/98 border-t border-gold/20 absolute w-full backdrop-blur-xl">
+            <div class="px-4 py-6 space-y-4 text-center">
+                <a href="#home" class="block py-3 text-gold hover:bg-gold/10 rounded-lg transition uppercase tracking-widest text-sm">Home</a>
+                <a href="#menu" class="block py-3 text-gold hover:bg-gold/10 rounded-lg transition uppercase tracking-widest text-sm">Menu</a>
+                <a href="#about" class="block py-3 text-gold hover:bg-gold/10 rounded-lg transition uppercase tracking-widest text-sm">Our Story</a>
+                <a href="#contact" class="block py-3 text-gold hover:bg-gold/10 rounded-lg transition uppercase tracking-widest text-sm">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-stone-950 via-black to-black">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-gold/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-6xl mx-auto px-4 text-center pt-20">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-1 border border-gold/50 rounded-full text-gold text-xs font-brand tracking-[0.3em] uppercase editable" data-key="since">Since 2023</span>
+            </div>
+            
+            <!-- Character Logo - Main Focus -->
+            <div class="relative inline-block mb-8">
+                <div class="character-glow relative">
+                    <img src="D'Last Drop Logo.jpg" alt="Noir Billy - D'Last Drop Mascot" class="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 mx-auto rounded-3xl object-cover border-4 border-gold/30 shadow-2xl">
+                    
+                    <!-- Steam Effects -->
+                    <div class="steam-animation absolute -top-8 right-1/4">
+                        <i class="fas fa-smog text-4xl text-gold/40"></i>
+                    </div>
+                    <div class="steam-animation absolute -top-6 right-1/3" style="animation-delay: 1s;">
+                        <i class="fas fa-smog text-3xl text-gold/30"></i>
+                    </div>
+                </div>
+                
+                <!-- Glow Ring -->
+                <div class="absolute inset-0 rounded-3xl border-2 border-gold/20 blur-xl"></div>
+            </div>
+
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-4 gold-gradient-text editable" data-key="shop-name">
+                D'LAST DROP
+            </h1>
+            <p class="text-sm md:text-base font-brand tracking-[0.4em] text-gold mb-6 uppercase">Noir Billy's Coffee Shop</p>
+            <p class="text-lg md:text-xl text-stone-400 mb-10 max-w-2xl mx-auto font-light leading-relaxed editable" data-key="tagline">
+                Where Every Cup Tells a Story. Meet Billy, your coffee connoisseur.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#menu" class="btn-gold px-10 py-4 rounded-full font-bold flex items-center gap-3 text-base uppercase tracking-wider">
+                    <i class="fas fa-coffee"></i>
+                    View Menu
+                </a>
+                <a href="https://www.facebook.com/DLastDrop" target="_blank" class="btn-outline-gold px-10 py-4 rounded-full font-bold flex items-center gap-3 text-base uppercase tracking-wider">
+                    <i class="fab fa-facebook-f"></i>
+                    Follow Us
+                </a>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+                <div class="text-center p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+                    <div class="text-3xl md:text-4xl font-bold text-gold mb-1">15+</div>
+                    <div class="text-xs text-stone-400 uppercase tracking-wider">Drinks</div>
+                </div>
+                <div class="text-center p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+                    <div class="text-3xl md:text-4xl font-bold text-gold mb-1">2023</div>
+                    <div class="text-xs text-stone-400 uppercase tracking-wider">Established</div>
+                </div>
+                <div class="text-center p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+                    <div class="text-3xl md:text-4xl font-bold text-gold mb-1">100%</div>
+                    <div class="text-xs text-stone-400 uppercase tracking-wider">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent"></div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-black relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="h-px w-16 bg-gradient-to-r from-transparent to-gold"></div>
+                    <i class="fas fa-mug-hot text-gold text-xl"></i>
+                    <div class="h-px w-16 bg-gradient-to-l from-transparent to-gold"></div>
+                </div>
+                <h2 class="font-display text-4xl md:text-6xl font-bold text-white mb-4">Our Menu</h2>
+                <p class="text-stone-400 max-w-xl mx-auto text-lg">Crafted with passion, served with a smile. Here's what Billy's brewing for you.</p>
+                
+                <!-- Category Filter -->
+                <div class="flex flex-wrap justify-center gap-3 mt-10">
+                    <button onclick="filterMenu('all')" class="category-btn active px-6 py-3 rounded-full border border-gold/50 text-gold hover:bg-gold/10 transition text-sm font-bold uppercase tracking-wider" data-category="all">All</button>
+                    <button onclick="filterMenu('iced')" class="category-btn px-6 py-3 rounded-full border border-gold/50 text-gold hover:bg-gold/10 transition text-sm font-bold uppercase tracking-wider" data-category="iced">Iced Coffee</button>
+                    <button onclick="filterMenu('matcha')" class="category-btn px-6 py-3 rounded-full border border-gold/50 text-gold hover:bg-gold/10 transition text-sm font-bold uppercase tracking-wider" data-category="matcha">Matcha</button>
+                    <button onclick="filterMenu('milktea')" class="category-btn px-6 py-3 rounded-full border border-gold/50 text-gold hover:bg-gold/10 transition text-sm font-bold uppercase tracking-wider" data-category="milktea">Milk Tea</button>
+                    <button onclick="filterMenu('specialty')" class="category-btn px-6 py-3 rounded-full border border-gold/50 text-gold hover:bg-gold/10 transition text-sm font-bold uppercase tracking-wider" data-category="specialty">Specialty</button>
+                </div>
+            </div>
+
+            <!-- Featured Menu Board -->
+            <div class="mb-16 relative max-w-2xl mx-auto">
+                <div class="absolute -inset-1 bg-gradient-to-r from-gold/20 via-gold/40 to-gold/20 rounded-2xl blur-lg"></div>
+                <div class="menu-board-frame rounded-lg overflow-hidden relative">
+                    <!-- Christmas Garland Decoration -->
+                    <div class="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-green-900/80 to-transparent z-10 flex justify-center items-start pt-2">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-gold"></div>
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-gold"></div>
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        </div>
+                    </div>
+                    <img src="/mnt/kimi/upload/Menu D' Last Drop.jpg" alt="D'Last Drop Menu Board" class="w-full relative z-0">
+                </div>
+                <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-gold text-black px-6 py-2 rounded-full text-sm font-bold shadow-xl flex items-center gap-2">
+                    <i class="fas fa-camera"></i> Actual Menu
+                </div>
+            </div>
+
+            <!-- Digital Menu Grid -->
+            <div id="menu-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Menu items injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Story Section -->
+    <section id="about" class="py-24 bg-gradient-to-b from-stone-950 to-black relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <div>
+                        <span class="text-gold text-sm font-bold tracking-[0.3em] uppercase mb-2 block">Our Story</span>
+                        <h2 class="font-display text-4xl md:text-5xl font-bold text-white leading-tight">
+                            Meet <span class="gold-gradient-text">Billy</span>,<br>
+                            Your Coffee Guy
+                        </h2>
+                    </div>
+                    
+                    <p class="text-stone-400 text-lg leading-relaxed">
+                        Founded in 2023, D'Last Drop is the brainchild of Noir Billy – a coffee enthusiast with a passion 
+                        for bringing people together over exceptional drinks. What started as a dream became a cozy haven 
+                        for coffee lovers seeking quality and character.
+                    </p>
+                    
+                    <p class="text-stone-400 text-lg leading-relaxed">
+                        From our signature Ube Latte to our refreshing Strawberry Matcha, every drink on our menu 
+                        is crafted with the same dedication that Billy puts into his first cup of the day.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+                            <i class="fas fa-medal text-3xl text-gold mb-3"></i>
+                            <h3 class="font-bold text-white mb-1">Premium Quality</h3>
+                            <p class="text-stone-500 text-sm">Only the finest beans and ingredients</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+                            <i class="fas fa-heart text-3xl text-gold mb-3"></i>
+                            <h3 class="font-bold text-white mb-1">Made with Love</h3>
+                            <p class="text-stone-500 text-sm">Every cup is crafted with care</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-gold/20 to-transparent rounded-3xl blur-3xl"></div>
+                    <div class="relative bg-stone-900/50 border border-gold/20 rounded-3xl p-8 backdrop-blur-xl">
+                        <img src="D'Last Drop Logo.jpg" alt="Billy Character" class="w-full max-w-md mx-auto rounded-2xl shadow-2xl">
+                        
+                        <div class="mt-8 space-y-4">
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-black/50 border border-gold/20">
+                                <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-stone-500 uppercase tracking-wider">Location</div>
+                                    <div class="text-white editable" data-key="address">Coming Soon</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-black/50 border border-gold/20">
+                                <div class="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center text-gold">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-stone-500 uppercase tracking-wider">Hours</div>
+                                    <div class="text-white editable" data-key="hours">Daily: 8AM - 9PM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-black relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Get In Touch</h2>
+                <p class="text-stone-400">Have questions? Billy's here to help!</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <a href="tel:09664484763" class="group p-8 rounded-2xl bg-stone-950 border border-gold/20 hover:border-gold/50 transition text-center">
+                    <div class="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-gold/20 transition">
+                        <i class="fas fa-phone text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-white mb-1">Call Us</h3>
+                    <p class="text-gold editable" data-key="phone">09664484763</p>
+                </a>
+                
+                <a href="mailto:billyandresofficial@gmail.com" class="group p-8 rounded-2xl bg-stone-950 border border-gold/20 hover:border-gold/50 transition text-center">
+                    <div class="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-gold/20 transition">
+                        <i class="fas fa-envelope text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-white mb-1">Email</h3>
+                    <p class="text-gold text-sm editable" data-key="email">billyandresofficial@gmail.com</p>
+                </a>
+                
+                <a href="https://www.facebook.com/DLastDrop" target="_blank" class="group p-8 rounded-2xl bg-stone-950 border border-gold/20 hover:border-gold/50 transition text-center">
+                    <div class="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-gold/20 transition">
+                        <i class="fab fa-facebook-f text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="font-bold text-white mb-1">Facebook</h3>
+                    <p class="text-gold">@DLastDrop</p>
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-stone-950 border border-gold/20 rounded-3xl p-8 md:p-12">
+                <form onsubmit="handleContact(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-stone-500 text-sm mb-2 uppercase tracking-wider">Your Name</label>
+                            <input type="text" required class="w-full px-4 py-4 bg-black border border-stone-800 rounded-xl focus:border-gold outline-none text-white transition placeholder-stone-700" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-stone-500 text-sm mb-2 uppercase tracking-wider">Your Email</label>
+                            <input type="email" required class="w-full px-4 py-4 bg-black border border-stone-800 rounded-xl focus:border-gold outline-none text-white transition placeholder-stone-700" placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-stone-500 text-sm mb-2 uppercase tracking-wider">Message</label>
+                        <textarea rows="5" required class="w-full px-4 py-4 bg-black border border-stone-800 rounded-xl focus:border-gold outline-none text-white transition placeholder-stone-700" placeholder="Tell us what you think..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-gold py-4 rounded-xl font-bold text-lg uppercase tracking-wider">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 border-t border-gold/20 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-gold bg-black">
+                        <img src="D'Last Drop Logo.jpg" alt="Billy Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl font-bold text-white editable" data-key="shop-name">D'LAST DROP</div>
+                        <div class="text-xs text-gold tracking-[0.3em] uppercase">Noir Billy's Coffee Shop</div>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="https://www.facebook.com/DLastDrop" target="_blank" class="w-12 h-12 rounded-full bg-stone-900 border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-black transition">
+                        <i class="fab fa-facebook-f text-lg"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 rounded-full bg-stone-900 border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-black transition">
+                        <i class="fab fa-instagram text-lg"></i>
+                    </a>
+                    <a href="mailto:billyandresofficial@gmail.com" class="w-12 h-12 rounded-full bg-stone-900 border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-black transition">
+                        <i class="fas fa-envelope text-lg"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gold/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-stone-600 text-sm">
+                <p>&copy; 2023-2024 <span class="editable" data-key="shop-name">D'Last Drop Coffee Shop</span>. All rights reserved.</p>
+                <p>Made with <i class="fas fa-heart text-gold mx-1"></i> by Billy</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-gold text-black px-8 py-4 rounded-full shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-50 font-bold flex items-center gap-3">
+        <i class="fas fa-check-circle text-xl"></i>
+        <span id="toast-message">Changes saved!</span>
+    </div>
+
+    <script>
+        // Menu Data from Image
+        const defaultData = {
+            'shop-name': "D'LAST DROP",
+            'since': 'SINCE 2023',
+            'phone': '09664484763',
+            'email': 'billyandresofficial@gmail.com',
+            'address': 'Location coming soon...',
+            'hours': 'Daily: 8:00 AM - 9:00 PM',
+            'facebook': 'https://www.facebook.com/DLastDrop',
+            'instagram': '#',
+            'tagline': "Where Every Cup Tells a Story. Meet Billy, your coffee connoisseur.",
+            menu: [
+                { id: 1, name: "Cafe Latte", category: "iced", price: "₱39/49/59", description: "Rich espresso with creamy steamed milk", image: "https://images.unsplash.com/photo-1570968992193-fd9536ee74d6?w=400&h=400&fit=crop" },
+                { id: 2, name: "Caramel Macchiato", category: "iced", price: "₱39/49/59", description: "Vanilla milk marked with espresso and caramel", image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=400&h=400&fit=crop" },
+                { id: 3, name: "Cappuccino", category: "iced", price: "₱39/49/59", description: "Perfect balance of espresso, milk, and foam", image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=400&fit=crop" },
+                { id: 4, name: "Strawberry Latte", category: "iced", price: "₱39/49/59", description: "Sweet strawberry flavored creamy latte", image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=400&fit=crop" },
+                { id: 5, name: "Mocha", category: "iced", price: "₱39/49/59", description: "Espresso meets rich chocolate", image: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=400&h=400&fit=crop" },
+                { id: 6, name: "Americano", category: "iced", price: "₱30/40/50", description: "Bold espresso with cold water", image: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=400&h=400&fit=crop" },
+                { id: 7, name: "Matcha Latte", category: "matcha", price: "₱45/55/69", description: "Premium Japanese green tea with milk", image: "https://images.unsplash.com/photo-1515823662972-da6a2e4d3114?w=400&h=400&fit=crop" },
+                { id: 8, name: "Dirty Matcha Latte", category: "matcha", price: "₱45/55/69", description: "Matcha with a shot of espresso", image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=400&h=400&fit=crop" },
+                { id: 9, name: "Strawberry Matcha", category: "matcha", price: "₱45/55/69", description: "Sweet strawberry meets earthy matcha", image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&h=400&fit=crop" },
+                { id: 10, name: "Chocolate Matcha", category: "matcha", price: "₱45/55/69", description: "Rich chocolate blended with matcha", image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&h=400&fit=crop" },
+                { id: 11, name: "Caramel Matcha", category: "matcha", price: "₱45/55/69", description: "Caramel sweetness with matcha twist", image: "https://images.unsplash.com/photo-1515823662972-da6a2e4d3114?w=400&h=400&fit=crop" },
+                { id: 12, name: "Okinawa Milk Tea", category: "milktea", price: "₱35/45/55", description: "Brown sugar flavored classic milk tea", image: "https://images.unsplash.com/photo-1558857563-b371033873b8?w=400&h=400&fit=crop" },
+                { id: 13, name: "Hokkaido Milk Tea", category: "milktea", price: "₱35/45/55", description: "Creamy caramel milk tea", image: "https://images.unsplash.com/photo-1558857563-b371033873b8?w=400&h=400&fit=crop" },
+                { id: 14, name: "Ube Latte", category: "specialty", price: "₱59/69/79", description: "Filipino purple yam flavored latte", image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&h=400&fit=crop" },
+                { id: 15, name: "Double Dark Chocolate Latte", category: "specialty", price: "₱59/69/79", description: "Intense dark chocolate experience", image: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=400&h=400&fit=crop" }
+            ]
+        };
+
+        let siteData = {};
+        let isAdmin = false;
+
+        function init() {
+            loadData();
+            renderContent();
+            renderMenu();
+            setupNav();
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                    e.preventDefault();
+                    toggleAdmin();
+                }
+            });
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('dlastdrop-v3');
+            siteData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(defaultData));
+        }
+
+        function saveData() {
+            localStorage.setItem('dlastdrop-v3', JSON.stringify(siteData));
+            showToast('Saved successfully!');
+        }
+
+        function renderContent() {
+            document.querySelectorAll('.editable').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (siteData[key]) {
+                    el.innerHTML = siteData[key].replace(/\n/g, '<br>');
+                }
+            });
+
+            Object.keys(siteData).forEach(key => {
+                if (key !== 'menu') {
+                    const input = document.getElementById(`edit-${key}`);
+                    if (input) input.value = siteData[key];
+                }
+            });
+        }
+
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+            
+            const items = filter === 'all' ? siteData.menu : siteData.menu.filter(i => i.category === filter);
+            
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card-lift bg-stone-950 border border-gold/20 rounded-2xl overflow-hidden group';
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 group-hover:opacity-100 opacity-90">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-black/80 backdrop-blur border border-gold/30 text-gold px-4 py-1 rounded-full text-sm font-bold">
+                            ${item.price}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs uppercase tracking-wider text-stone-500">${item.category}</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2 group-hover:text-gold transition">${item.name}</h3>
+                        <p class="text-stone-400 text-sm mb-4 line-clamp-2">${item.description}</p>
+                        <button onclick="alert('Added to order!')" class="w-full py-3 border border-gold/30 text-gold rounded-xl text-sm font-bold uppercase tracking-wider hover:bg-gold hover:text-black transition flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> Add to Order
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            renderAdminList();
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('menu-editor-list');
+            if (!list) return;
+            list.innerHTML = '';
+            siteData.menu.forEach((item, idx) => {
+                list.innerHTML += `
+                    <div class="bg-stone-900 p-3 rounded-lg border border-stone-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <input type="text" value="${item.name}" onchange="updateMenu(${idx}, 'name', this.value)" class="bg-transparent text-white font-medium w-2/3 border-b border-stone-700 focus:border-gold outline-none">
+                            <button onclick="deleteMenu(${idx})" class="text-red-500 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" value="${item.price}" onchange="updateMenu(${idx}, 'price', this.value)" class="w-24 px-2 py-1 bg-black border border-stone-700 rounded text-gold text-sm">
+                            <select onchange="updateMenu(${idx}, 'category', this.value)" class="flex-1 px-2 py-1 bg-black border border-stone-700 rounded text-white text-sm">
+                                <option value="iced" ${item.category === 'iced' ? 'selected' : ''}>Iced</option>
+                                <option value="matcha" ${item.category === 'matcha' ? 'selected' : ''}>Matcha</option>
+                                <option value="milktea" ${item.category === 'milktea' ? 'selected' : ''}>Milk Tea</option>
+                                <option value="specialty" ${item.category === 'specialty' ? 'selected' : ''}>Specialty</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterMenu(cat) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === cat);
+            });
+            renderMenu(cat);
+        }
+
+        function updateContent(key, val) {
+            siteData[key] = val;
+            renderContent();
+            saveData();
+        }
+
+        function updateMenu(idx, field, val) {
+            siteData.menu[idx][field] = val;
+            renderMenu();
+            saveData();
+        }
+
+        function deleteMenu(idx) {
+            if (confirm('Delete this item?')) {
+                siteData.menu.splice(idx, 1);
+                renderMenu();
+                saveData();
+            }
+        }
+
+        function addMenuItem() {
+            siteData.menu.push({
+                id: Date.now(),
+                name: "New Item",
+                category: "iced",
+                price: "₱0/0/0",
+                description: "Description here",
+                image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop"
+            });
+            renderMenu();
+            saveData();
+        }
+
+        function toggleAdmin() {
+            document.getElementById('admin-panel').classList.toggle('open');
+            isAdmin = !isAdmin;
+            if (isAdmin) renderAdminList();
+        }
+
+        function exportData() {
+            const blob = new Blob([JSON.stringify(siteData, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'dlastdrop-backup.json';
+            a.click();
+            showToast('Exported!');
+        }
+
+        function importData(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    siteData = JSON.parse(e.target.result);
+                    saveData();
+                    renderContent();
+                    renderMenu();
+                    showToast('Imported!');
+                } catch {
+                    alert('Error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3000);
+        }
+
+        function setupNav() {
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('nav-scrolled', 'py-2');
+                    nav.classList.remove('py-4');
+                } else {
+                    nav.classList.remove('nav-scrolled', 'py-2');
+                    nav.classList.add('py-4');
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            alert('Message sent! Billy will get back to you soon.');
+            e.target.reset();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
